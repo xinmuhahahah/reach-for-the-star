@@ -1,0 +1,79 @@
+LL<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摘星游戏 - Star Collector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <!-- NPC 对话气泡（覆盖在canvas上方） -->
+            <div class="npc-dialog" id="npc-dialog" style="display: none;">
+                <div class="npc-dialog__bubble">
+                    <div class="npc-dialog__text" id="npc-dialog-text"></div>
+                </div>
+            </div>
+            <!-- 左上角得分显示 -->
+            <div class="score-box">
+                <div class="score-line">关卡: <span id="level-display">1</span></div>
+                <div class="score-line">目标得分: <span id="target-score-display">300</span></div>
+                <div class="score-line">当前得分: <span id="current-score">0</span>/<span id="target-score">300</span></div>
+                <div class="score-line" id="yellow-star-requirement" style="display: none;">黄色星星: <span id="yellow-star-count">0</span>/<span id="yellow-star-target">0</span></div>
+            </div>
+            <!-- 顶部中央倒计时显示框 -->
+            <div class="timer-box shadow__btn" id="timer-box">
+                <span class="timer-icon">⏱</span>
+                <span>倒计时: <span id="timer">60</span>S</span>
+            </div>
+            <!-- 右上角控制按钮 -->
+            <div class="control-buttons">
+                <button class="pause-btn" id="pause-btn" title="暂停">
+                    <span class="pause-bar"></span>
+                    <span class="pause-bar"></span>
+                </button>
+                <button class="exit-btn" id="exit-btn" title="退出">
+                    <span class="exit-arrow">→</span>
+                </button>
+            </div>
+            <!-- 暂停弹窗 -->
+            <div class="pause-overlay" id="pause-overlay">
+                <div class="pause-content">
+                    <h2>已暂停游戏</h2>
+                    <p class="pause-hint">点击任意空白处继续</p>
+                </div>
+            </div>
+            <!-- 游戏开始界面 -->
+            <div class="start-screen-overlay" id="start-screen-overlay">
+                <div class="start-screen-content">
+                    <h1 class="game-title">摘星游戏</h1>
+                    <button id="start-game-btn">开始游戏</button>
+                </div>
+            </div>
+            <!-- 游戏结束覆盖层 -->
+            <div class="game-overlay" id="game-overlay">
+                <div class="overlay-content">
+                    <h2 id="game-result"></h2>
+                    <p id="game-message"></p>
+                    <button id="restart-btn">重新开始</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
